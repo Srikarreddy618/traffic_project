@@ -108,3 +108,5 @@ if __name__ == "__main__":
     
     logger.info(f"Starting Traffic Prediction App on port {port} (Debug: {debug})")
     app.run(debug=debug, port=port)
+    if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=10000)
