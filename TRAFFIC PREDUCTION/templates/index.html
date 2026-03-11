@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Traffic Prediction System</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="glass-background"></div>
+    
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="container">
+        <!-- Sidebar Form -->
+        <aside class="sidebar glass-card">
+            <h1><span class="icon">🚦</span> TrafficAI</h1>
+            <p class="subtitle">Predictive Route Intelligence</p>
+            
+            <form id="prediction-form" class="form-group">
+                <div class="input-container">
+                    <label>Source City</label>
+                    <select id="source" name="source" class="glass-input">
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Vijayawada">Vijayawada</option>
+                        <option value="Visakhapatnam">Visakhapatnam</option>
+                        <option value="Warangal">Warangal</option>
+                        <option value="Nagpur">Nagpur</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Kochi">Kochi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Trivandrum">Trivandrum</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label>Destination City</label>
+                    <select id="destination" name="destination" class="glass-input">
+                        <option value="Chennai">Chennai</option>
+                        <option value="Bangalore">Bangalore</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="Pune">Pune</option>
+                        <option value="Vijayawada">Vijayawada</option>
+                        <option value="Visakhapatnam">Visakhapatnam</option>
+                        <option value="Warangal">Warangal</option>
+                        <option value="Nagpur">Nagpur</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Kochi">Kochi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Trivandrum">Trivandrum</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                    </select>
+                </div>
+
+                <div class="input-container">
+                    <label>Date</label>
+                    <input type="date" id="date" name="date" class="glass-input" required>
+                </div>
+
+                <div class="input-container">
+                    <label>Time of Travel</label>
+                    <input type="time" id="time" name="time" class="glass-input" required>
+                </div>
+
+                <button type="submit" class="btn-primary" id="predict-btn">
+                    <span>Analyze Route</span>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div class="prediction-card glass-card" id="result-card" style="display: none;">
+                <h3>Prediction for <span id="res-time">--:--</span></h3>
+                <div class="traffic-status" id="res-level">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Analyzing...</span>
+                </div>
+                <div class="stat-row">
+                    <span>Estimated Vehicles:</span>
+                    <strong id="res-vehicles">--</strong>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Map Section -->
+            <div class="map-container glass-card">
+                <div class="card-header">
+                    <h2>Live Route Map</h2>
+                    <span class="badge">Real-time GPS</span>
+                </div>
+                <div id="map" class="map-view"></div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="charts-grid">
+                <div class="chart-container glass-card">
+                    <h3>24-Hour Forecast</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="predictionChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container glass-card">
+                    <h3>Historical Trend Analysis</h3>
+                    <div class="chart-wrapper">
+                        <canvas id="pastDataChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <!-- Custom script -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
